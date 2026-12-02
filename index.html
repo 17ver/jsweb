@@ -3,52 +3,390 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>joonstudio</title>
-  <link rel="icon" href="images/logo.svg">
-  <link rel="stylesheet" href="style.css">
+  <title>Joon Studio · Ceramic Workshop นครปฐม</title>
+  <meta name="description" content="Joon Studio สอนปั้นดิน สอนปั้นเซรามิก ศิลปะเด็ก นครปฐม ปั้นดินเพื่อปรับสมดุลกายและใจ เหมาะกับครอบครัว เด็ก และทีมบริษัท คลาสปั้นมือ แป้นหมุน เพ้นท์เซรามิก เพ้นท์กระเป๋า ร้อยลูกปัด">
+  <link rel="icon" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Anuphan:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261123b">
 </head>
 <body>
 
-  <!-- เมนูด้านบน (ต้องก๊อปไปใส่ทุกหน้าให้เหมือนกัน) -->
-  <header>
-    <nav class="nav">
-      <a class="brand" href="index.html">
-        <img src="images/logo.svg" alt="โลโก้ joonstudio">
-        joonstudio
-      </a>
-      <ul>
-        <li><a href="index.html" class="active">หน้าแรก</a></li>
-        <li><a href="about.html">เกี่ยวกับเรา</a></li>
-      </ul>
+  <!-- hand-drawn wobble filter, used by outlines -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="wobble">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="1" seed="3"/>
+      <feDisplacementMap in="SourceGraphic" scale="3"/>
+    </filter>
+  </svg>
+
+  <header class="nav">
+    <a href="#top" class="nav-logo" aria-label="Joon Studio หน้าแรก">
+      <span class="nav-blob">JOON</span><span class="nav-sub">studio</span>
+    </a>
+    <nav class="nav-links" aria-label="เมนูหลัก">
+      <a href="#classes">คลาสปั้น</a>
+      <a href="#game">เกมแป้นหมุน</a>
+      <a href="#walkin">เวิร์คชอป</a>
+      <a href="#groups">ครอบครัว & ทีม</a>
+      <a href="#studyvisit">ศึกษาดูงาน</a>
+      <a href="#fridge">ผลงาน</a>
+      <a href="#visit">เวลาเปิด</a>
     </nav>
+    <a class="btn btn-small" href="https://line.me/R/ti/p/@joonstudio" target="_blank" rel="noopener">จองผ่าน LINE</a>
   </header>
 
-  <main>
+  <main id="top">
+
+    <!-- HERO -->
     <section class="hero">
-      <h1>สวัสดีครับ<br>ยินดีต้อนรับสู่ joonstudio</h1>
-      <p>[ใส่คำอธิบายสั้น ๆ ว่าสตูดิโอทำอะไร เช่น ออกแบบ ถ่ายภาพ ทำเว็บไซต์]</p>
-      <a class="button" href="about.html">รู้จักเรามากขึ้น</a>
+      <div class="hero-text">
+        <p class="open-badge" id="openBadge">Joon Studio · นครปฐม</p>
+        <h1>มาเลอะดิน<br><span class="nowrap"><span class="squiggle">เล่นสี</span> กันเถอะ!</span></h1>
+        <p class="lead">สตูดิโอปั้นดินและเพ้นท์เซรามิกที่ใครก็มาได้ จะเป็นพ่อแม่ลูก มาเดี่ยว มาคู่ หรือยกทีมบริษัทมาทั้งแก๊ง ไม่ต้องมีพื้นฐาน มีแค่มือกับความสนุกก็พอ ปั้นดินไปเพลิน ๆ ช่วยปรับสมดุลทั้งกายและใจ</p>
+        <p class="tagline">Craft · Community · Heartmade by Hand</p>
+        <div class="hero-cta">
+          <a class="btn" href="#classes">ดูคลาสปั้น</a>
+          <a class="btn btn-ghost" href="#walkin">มาเพ้นท์ได้เลย ไม่ต้องจอง</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img class="hero-logo" src="images/logo.png" alt="โลโก้ Joon Studio Ceramic Workshop ล้อมรอบด้วยลายเส้นอุปกรณ์ปั้นดิน ถ้วย แมว และนก" width="904" height="904">
+        <span class="sticker s-orange">Heart<br>made!</span>
+        <span class="sticker s-blue">ทุกวัย<br>All ages</span>
+      </div>
     </section>
 
-    <section class="cards">
-      <div class="card">
-        <h3>บริการที่ 1</h3>
-        <p>[รายละเอียดบริการ]</p>
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>ศึกษาดูงาน ✦ ปั้นดิน ✦ Pottery ✦ เพ้นท์เซรามิก ✦ Tote Bag ✦ ร้อยลูกปัด ✦ แม็กเน็ตติดตู้เย็น ✦ Canvas ✦ ดูดวงวันอาทิตย์ ✦ </span>
+        <span>ศึกษาดูงาน ✦ ปั้นดิน ✦ Pottery ✦ เพ้นท์เซรามิก ✦ Tote Bag ✦ ร้อยลูกปัด ✦ แม็กเน็ตติดตู้เย็น ✦ Canvas ✦ ดูดวงวันอาทิตย์ ✦ </span>
       </div>
-      <div class="card">
-        <h3>บริการที่ 2</h3>
-        <p>[รายละเอียดบริการ]</p>
+    </div>
+
+    <!-- POTTERY CLASSES -->
+    <section id="classes" class="section">
+      <div class="section-head">
+        <p class="eyebrow">Pottery Class</p>
+        <h2>คลาสปั้นดิน</h2>
+        <p class="note">จองล่วงหน้าอย่างน้อย 1 วัน · Reservation required at least 1 day in advance</p>
       </div>
-      <div class="card">
-        <h3>บริการที่ 3</h3>
-        <p>[รายละเอียดบริการ]</p>
+
+      <div class="rounds">
+        <p class="rounds-title">⏰ รอบเรียน พฤหัส – จันทร์ <span>(วันธรรมดาก็มาได้ ไม่ต้องกลัวรถติด!)</span></p>
+        <ul class="round-chips">
+          <li>🌻 10:00 – 11:30</li>
+          <li>🌻 13:00 – 14:30</li>
+          <li>🌻 15:00 – 16:30</li>
+        </ul>
+      </div>
+
+      <div class="class-grid">
+        <article class="card card-clay tilt-l">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><path d="M18 50c-6-10-4-22 6-26 2-1 2-6 0-8h16c-2 2-2 7 0 8 10 4 12 16 6 26z"/><path d="M24 36c3 2 13 2 16 0"/></svg>
+          </div>
+          <h3>คลาสปั้นมือ</h3>
+          <p class="en">Hand-building</p>
+          <p>ขึ้นรูปด้วยมือ บีบ ม้วน แปะ จะปั้นแก้ว จาน หรือน้องแมวก็ได้ เหมาะกับเด็ก ๆ และมือใหม่</p>
+          <p class="price"><strong>890</strong> บาท / คน</p>
+        </article>
+
+        <article class="card card-blue tilt-r">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><ellipse cx="32" cy="48" rx="24" ry="7"/><path d="M20 46c-2-10 2-20 12-20s14 10 12 20"/><path d="M26 26c0-6 12-6 12 0"/></svg>
+          </div>
+          <h3>แป้นหมุน + เผาไฟฟ้า</h3>
+          <p class="en">Wheel-throwing + Electric Kiln Firing</p>
+          <p>ลองขึ้นรูปบนแป้นหมุนแบบมืออาชีพ แล้วเราเผาให้จนเป็นเซรามิกพร้อมใช้งานจริง</p>
+          <p class="price"><strong>1,090</strong> บาท / คน</p>
+        </article>
+      </div>
+
+      <h3 class="strip-title">คลาสปั้นมือ 1 คลาส <span class="nowrap">เป็นยังไงนะ?</span></h3>
+      <p class="note strip-hint">ตามติดลูกค้าปั้นแก้วโบว์ใบแรก ตั้งแต่ก้อนดินจนได้แก้ว →</p>
+      <ol class="strip strip-portrait" aria-label="ขั้นตอนคลาสปั้นมือ">
+        <li class="photo"><img src="images/class-1-roll.jpg" alt="ลูกค้าใช้ไม้คลึงรีดดินสีดำให้เป็นแผ่น" width="700" height="933" loading="lazy"><span>รีดดินเป็นแผ่น</span></li>
+        <li class="photo"><img src="images/class-2-shape.jpg" alt="ครูช่วยลูกค้าขึ้นรูปแผ่นดินบนแป้นหมุน" width="700" height="933" loading="lazy"><span>ครูช่วยขึ้นรูป</span></li>
+        <li class="photo"><img src="images/class-3-form.jpg" alt="ลูกค้าแต่งทรงแก้วดินที่คว่ำอยู่บนแป้น" width="700" height="933" loading="lazy"><span>แต่งทรง ติดหูจับ</span></li>
+        <li class="photo"><img src="images/class-4-detail.jpg" alt="ลูกค้าใช้พู่กันเก็บรายละเอียดแก้วที่มีโบว์" width="700" height="933" loading="lazy"><span>เก็บรายละเอียด</span></li>
+        <li class="photo"><img src="images/class-5-proud.jpg" alt="ลูกค้ากับครูยิ้มโชว์แก้วที่ปั้นเสร็จ" width="700" height="933" loading="lazy"><span>ภูมิใจสุด ๆ</span></li>
+        <li class="photo"><img src="images/class-6-done.jpg" alt="ลูกค้าถือแก้วโบว์ที่ปั้นเสร็จคู่กับครู" width="700" height="933" loading="lazy"><span>ได้แก้วโบว์ใบแรก! 🎀</span></li>
+      </ol>
+    </section>
+
+    <!-- WHEEL GAME -->
+    <section id="game" class="section game">
+      <div class="section-head">
+        <p class="eyebrow">Mini game</p>
+        <h2>ลองปั้นบนแป้นหมุน (ฉบับดิจิทัล)</h2>
+        <p class="note">กดค้างที่ขอบดินแล้วลากเข้าเพื่อบีบให้คอด ลากออกเพื่อให้บาน ดึงดินขึ้น-กดลง ติดหูจับ หน้าแมว เลือกลายและสีเคลือบ แล้วเข้าเตาเผาเลย!</p>
+      </div>
+
+      <div class="game-box">
+        <div class="game-canvas-wrap">
+          <canvas id="wheelCanvas" role="img" aria-label="แป้นหมุนปั้นดินแบบโต้ตอบ กดค้างและลากเพื่อขึ้นรูปดิน"></canvas>
+        </div>
+        <p class="game-status" id="wheelStatus" aria-live="polite"></p>
+
+        <div class="game-controls">
+          <button class="btn btn-small btn-ghost" id="wheelSpin" type="button">⏸ หยุดแป้น</button>
+          <button class="btn btn-small btn-ghost" id="wheelUp" type="button">⬆ ดึงดินขึ้น</button>
+          <button class="btn btn-small btn-ghost" id="wheelDown" type="button">⬇ กดดินลง</button>
+          <button class="btn btn-small btn-ghost" id="wheelReset" type="button">↺ เริ่มใหม่</button>
+        </div>
+
+        <div class="deco-row" role="group" aria-label="ตกแต่งตัวปั้น">
+          <span class="glaze-label">ตกแต่ง:</span>
+          <button type="button" class="chip" data-deco="handle" aria-pressed="false">☕ หูจับ</button>
+          <button type="button" class="chip" data-deco="cat" aria-pressed="false">🐱 หน้าแมว</button>
+        </div>
+        <div class="deco-row" role="group" aria-label="เลือกลาย">
+          <span class="glaze-label">ลาย:</span>
+          <button type="button" class="chip" data-pattern="none" aria-pressed="true">เรียบ ๆ</button>
+          <button type="button" class="chip" data-pattern="dots" aria-pressed="false">⚪ ลายจุด</button>
+          <button type="button" class="chip" data-pattern="wave" aria-pressed="false">〰️ ลายคลื่น</button>
+          <button type="button" class="chip" data-pattern="stripes" aria-pressed="false">▤ ลายทาง</button>
+        </div>
+
+        <div class="glazes" role="group" aria-label="เลือกสีเคลือบ">
+          <span class="glaze-label">สีเคลือบ:</span>
+          <button type="button" class="glaze" data-glaze="cream" style="--g:#f4ecdc" aria-pressed="false" aria-label="ขาวนวล"></button>
+          <button type="button" class="glaze" data-glaze="sky" style="--g:#6ea5dc" aria-pressed="true" aria-label="ฟ้าน้ำทะเล"></button>
+          <button type="button" class="glaze" data-glaze="pink" style="--g:#f0a0aa" aria-pressed="false" aria-label="ชมพูพีช"></button>
+          <button type="button" class="glaze" data-glaze="sage" style="--g:#96be8c" aria-pressed="false" aria-label="เขียวเซจ"></button>
+          <button type="button" class="glaze" data-glaze="sun" style="--g:#f0c346" aria-pressed="false" aria-label="เหลืองมัสตาร์ด"></button>
+          <button type="button" class="glaze" data-glaze="cocoa" style="--g:#78503c" aria-pressed="false" aria-label="น้ำตาลโกโก้"></button>
+        </div>
+
+        <div class="game-controls">
+          <button class="btn" id="wheelFire" type="button">🔥 เข้าเตาเผา</button>
+          <button class="btn btn-ghost" id="wheelSave" type="button" hidden>💾 บันทึกรูปผลงาน</button>
+        </div>
+        <p class="game-cta">ปั้นในจอยังสนุกขนาดนี้ ลองมือเปื้อนดินของจริงดูไหม? <a href="https://line.me/R/ti/p/@joonstudio" target="_blank" rel="noopener">จองคลาสแป้นหมุนทาง LINE →</a></p>
+      </div>
+    </section>
+
+    <!-- WALK-IN -->
+    <section id="walkin" class="section section-dots">
+      <div class="section-head">
+        <p class="eyebrow">Walk-in Workshops</p>
+        <h2>เดินเข้ามาเพ้นท์ได้เลย!</h2>
+        <p class="note">ไม่ต้องจอง มีเครื่องดื่มและของทานเล่นระหว่างนั่งเพ้นท์ · No booking needed</p>
+      </div>
+
+      <ul class="tiles">
+        <li class="tile t-yellow">
+          <span class="tile-emoji" aria-hidden="true">🫖</span>
+          <h3>เพ้นท์เซรามิก</h3>
+          <p class="en">Ceramic Painting</p>
+          <p>แก้ว จาน แจกัน แม็กเน็ต เลือกชิ้นที่ชอบแล้วระบายเลย <em>รอรับงาน 2–3 สัปดาห์</em></p>
+        </li>
+        <li class="tile t-pink">
+          <span class="tile-emoji" aria-hidden="true">👜</span>
+          <h3>เพ้นท์กระเป๋า</h3>
+          <p class="en">Tote Bag Painting</p>
+          <p>ถุงผ้าลายเดียวในโลก วาดเสร็จสะพายกลับบ้านได้เลย</p>
+        </li>
+        <li class="tile t-blue">
+          <span class="tile-emoji" aria-hidden="true">🖼️</span>
+          <h3>เพ้นท์เฟรม & อะคริลิก</h3>
+          <p class="en">Canvas & Acrylic Painting</p>
+          <p>ระบายสีบนเฟรมผ้าใบ ไว้แขวนผนังห้องให้สดใส</p>
+        </li>
+        <li class="tile t-green">
+          <span class="tile-emoji" aria-hidden="true">📿</span>
+          <h3>ร้อยลูกปัดสุดคิ้วต์</h3>
+          <p class="en">Bead Craft</p>
+          <p>ทำสร้อยข้อมือ พวงกุญแจ ใส่เองให้เพื่อน หรือใส่คู่กับลูก</p>
+        </li>
+        <li class="tile t-orange tile-wide">
+          <span class="tile-emoji" aria-hidden="true">🐶</span>
+          <h3>แม็กเน็ตเซรามิก (ฮิตมาก!)</h3>
+          <p class="en">Ceramic Magnets</p>
+          <p>เพ้นท์น้องหมา น้องแมว ปลาปักเป้า วาฬ ตามใจชอบ เพ้นท์เสร็จเราติดแม็กเน็ตให้เลย เอาไปติดตู้เย็น ติดล็อคเกอร์ น่ารักมากกก</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- GROUPS -->
+    <section id="groups" class="section">
+      <div class="section-head">
+        <p class="eyebrow">Who's coming?</p>
+        <h2>มากับใครก็สนุก</h2>
+      </div>
+
+      <div class="kids">
+        <figure class="photo kids-big">
+          <img src="images/kids-teapot.jpg" alt="มือเด็กใช้พู่กันระบายสีกาน้ำชาดินที่ปั้นเอง บนแป้นหมุน" width="1080" height="810" loading="lazy">
+          <figcaption>ขาประจำตัวจิ๋ว ปั้นกาน้ำชาใบแรกเอง 🫖</figcaption>
+        </figure>
+        <figure class="photo kids-sm k1"><img src="images/kids-painting.jpg" alt="เด็กผู้หญิงตั้งใจระบายสีกาน้ำชาดินที่ปั้นเอง" width="700" height="933" loading="lazy"><figcaption>ตั้งใจสุด ๆ</figcaption></figure>
+        <figure class="photo kids-sm k2"><img src="images/kids-totebag.jpg" alt="เด็กผู้ชายสองคนเพ้นท์ถุงผ้า คนหนึ่งเผลอทาสีบนแขนตัวเอง" width="700" height="933" loading="lazy"><figcaption>เพ้นท์ถุงผ้า (และแขน!)</figcaption></figure>
+        <figure class="photo kids-sm k3"><img src="images/kids-pieces.jpg" alt="งานปั้นของเด็ก ๆ ชามสีเขียวและโดมสีน้ำเงินมีหน้าตา วางบนแป้นหมุน" width="700" height="933" loading="lazy"><figcaption>ปล่อยจินตนาการเต็มที่</figcaption></figure>
+      </div>
+
+      <div class="group-grid">
+        <article class="group g-family">
+          <h3>👨‍👩‍👧 ครอบครัว & เด็ก ๆ</h3>
+          <p>วันหยุดนี้พาลูกมาจับดินแทนจอ ได้ใช้มือ ได้เลอะ ได้ของฝีมือตัวเองกลับบ้าน ส่วนพ่อแม่ก็นั่งจิบเครื่องดื่มหรือมาปั้นด้วยกันก็ได้</p>
+          <ul class="checks">
+            <li>เหมาะกับทุกวัย ไม่ต้องมีพื้นฐาน</li>
+            <li>มีพี่ ๆ ช่วยสอนทุกขั้นตอน</li>
+            <li>มีเครื่องดื่มและของว่าง</li>
+          </ul>
+        </article>
+
+        <article class="group g-team">
+          <h3>🏢 Team Building บริษัท</h3>
+          <p>อยากให้ทีมได้พักจากงาน ลองปั้นดินด้วยกันดูไหม ได้หัวเราะ ได้ช่วยกัน และได้ผลงานเป็นที่ระลึกของทีม</p>
+          <ul class="checks">
+            <li>จัดกิจกรรมสำหรับกลุ่มได้</li>
+            <li>เลือกได้ทั้งปั้นดินและเพ้นท์</li>
+            <li>ทักแชทเพื่อสอบถามราคากลุ่ม</li>
+            <li>รับ<a href="#studyvisit">ศึกษาดูงาน</a>ด้วยนะ</li>
+          </ul>
+          <a class="btn btn-small" href="https://line.me/R/ti/p/@joonstudio" target="_blank" rel="noopener">ขอใบเสนอราคา</a>
+        </article>
+
+        <article class="group g-gang">
+          <h3>💞 มาเดี่ยว มาคู่ ยกแก๊ง</h3>
+          <p>เดทสายคราฟต์ วันเกิดเพื่อน หรืออยากหาอะไรทำคนเดียวเงียบ ๆ ที่นี่ก็ต้อนรับ</p>
+          <ul class="checks">
+            <li>🔮 บูทดูดวงทุกวันอาทิตย์ 13:00–17:00</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- STUDY VISIT -->
+    <section id="studyvisit" class="section study">
+      <div class="section-head">
+        <p class="eyebrow">Creative Studio Management</p>
+        <h2>ศึกษาดูงาน & แลกเปลี่ยนเรียนรู้</h2>
+        <p class="note">สำหรับหน่วยงาน กลุ่มวิสาหกิจ ชุมชน และองค์กร ที่อยากรู้ว่าเบื้องหลังสตูดิโอสร้างสรรค์หนึ่งแห่งทำงานกันยังไง</p>
+      </div>
+
+      <div class="study-intro">
+        <figure class="photo photo-big">
+          <img src="images/visit-group.jpg" alt="กลุ่มตุ๊กตาชาววัง จังหวัดอ่างทอง ถ่ายรูปหมู่หน้าร้าน Joon Studio" width="1200" height="900" loading="lazy">
+          <figcaption>กลุ่มตุ๊กตาชาววัง จ.อ่างทอง มาดูงานที่สตูดิโอ</figcaption>
+        </figure>
+        <div class="study-text">
+          <p>ครูจูนเล่าจากประสบการณ์ทำธุรกิจจริง ตั้งแต่จุดเริ่มต้น การแบ่งงาน ดูแลทีม ไปจนถึงการทำให้ลูกค้ากลับมาอีก ทั้งเรื่องที่ทำได้ดีและเรื่องที่ยังต้องปรับ ย่อยให้เป็นภาษาง่าย ๆ ไม่วิชาการจนเกินไป</p>
+          <p>และเพราะธุรกิจของเราไม่ได้จบแค่การขายของ เราเลยชวนคุยต่อว่าจะเชื่อมโยงกับชุมชน ใช้ทรัพยากรท้องถิ่น และเติบโตไปด้วยกันได้อย่างไร</p>
+          <p class="study-units">🏠 สตูดิโอ ☕ คาเฟ่ 🌿 ฟาร์มจดจำ</p>
+          <a class="btn" href="https://line.me/R/ti/p/@joonstudio" target="_blank" rel="noopener">สอบถามการดูงาน</a>
+        </div>
+      </div>
+
+      <h3 class="strip-title">หนึ่งวันของการดูงาน</h3>
+      <p class="note strip-hint">เลื่อนดูทีละขั้นได้เลย →</p>
+      <ol class="strip" aria-label="ลำดับกิจกรรมการดูงาน">
+        <li class="photo"><img src="images/visit-tour.jpg" alt="พาเดินชมพื้นที่ภายในและภายนอกสตูดิโอ" width="800" height="600" loading="lazy"><span>เดินชมพื้นที่</span></li>
+        <li class="photo"><img src="images/visit-slides.jpg" alt="นั่งฟังบรรยายประกอบสไลด์ในห้องเวิร์คชอป" width="800" height="600" loading="lazy"><span>กางสไลด์ เล่าเรื่อง</span></li>
+        <li class="photo"><img src="images/visit-teacher.jpg" alt="ครูจูนอธิบายการแยกหน่วยธุรกิจ" width="800" height="600" loading="lazy"><span>แยกหน่วยธุรกิจยังไง</span></li>
+        <li class="photo"><img src="images/visit-backstage.jpg" alt="เปิดหลังบ้านสตูดิโอ ดูการจัดพื้นที่และเก็บอุปกรณ์" width="800" height="600" loading="lazy"><span>เปิดหลังบ้านสตูดิโอ</span></li>
+        <li class="photo"><img src="images/visit-kiln.jpg" alt="ดูเตาเผาเซรามิกและการบริหารการเผา" width="800" height="600" loading="lazy"><span>บริหารเตาเผา</span></li>
+        <li class="photo"><img src="images/visit-farm.jpg" alt="เดินชมฟาร์มจดจำ พื้นที่เชื่อมคน ศิลปะ และธรรมชาติ" width="800" height="600" loading="lazy"><span>เดินฟาร์มจดจำ</span></li>
+        <li class="photo"><img src="images/visit-beads.jpg" alt="ผู้ดูงานเลือกเม็ดดินและลูกปัดทำงานสร้างสรรค์" width="800" height="600" loading="lazy"><span>ปิดท้ายด้วยงานคราฟต์</span></li>
+      </ol>
+
+      <div class="topics">
+        <h3>หัวข้อที่เล่าให้ฟัง</h3>
+        <ul class="checks topic-list">
+          <li>แนวคิดและรูปแบบการดำเนินธุรกิจสร้างสรรค์</li>
+          <li>การแบ่งหน่วยธุรกิจและการบริหารรายได้</li>
+          <li>โครงสร้างองค์กร การบริหารทีม และการมอบหมายงาน</li>
+          <li>การวางระบบการทำงานและการจัดเก็บข้อมูล</li>
+          <li>การบริการลูกค้าและการบริหารความสัมพันธ์ (CRM)</li>
+          <li>การเชื่อมโยงธุรกิจกับชุมชนและการใช้ทรัพยากรท้องถิ่น</li>
+          <li>แนวคิดการพัฒนาธุรกิจอย่างยั่งยืน</li>
+        </ul>
+        <p class="note">ปรับเนื้อหาให้เหมาะกับกลุ่มผู้ดูงานและวัตถุประสงค์ของแต่ละองค์กรได้ · สอบถาม LINE @joonstudio หรือโทร <a href="tel:0991429461">099-142-9461</a></p>
+      </div>
+    </section>
+
+    <!-- GALLERY: SHELF + FRIDGE -->
+    <section id="fridge" class="section">
+      <div class="section-head">
+        <p class="eyebrow">Made by our guests</p>
+        <h2>ผลงานจากมือลูกค้า</h2>
+        <p class="note">ชิ้นเดียวในโลก ปั้นเองกับมือ ใครอยากมีแบบนี้บ้าง มาลองปั้นกันนะ!</p>
+      </div>
+
+      <h3 class="strip-title shelf-title">ชั้นวางงานปั้น 🍵</h3>
+      <ul class="shelf">
+        <li class="piece"><img src="images/piece-bow-mug.jpg" alt="แก้วดินสีน้ำตาลหูจับเกลียวรูปหัวใจ พันด้วยโบว์สีชมพู" width="600" height="800" loading="lazy"><span>แก้วโบว์หัวใจ</span></li>
+        <li class="piece"><img src="images/piece-chicken-bowl.jpg" alt="ชามดินสีน้ำตาลหน้าน้องไก่ มีหงอนแดง ปากเหลือง และขาเล็ก ๆ" width="600" height="800" loading="lazy"><span>ชามน้องไก่</span></li>
+        <li class="piece"><img src="images/piece-duck-mug.jpg" alt="แก้วดินลายนูนรูปเป็ดสีชมพูกับดอกไม้" width="600" height="800" loading="lazy"><span>แก้วเป็ดน้อย</span></li>
+        <li class="piece"><img src="images/piece-flower-plate.jpg" alt="จานทรงเมฆ ตกแต่งดอกไม้สีม่วงและดาวสีเหลืองรอบขอบ" width="600" height="800" loading="lazy"><span>จานสวนดอกไม้</span></li>
+        <li class="piece"><img src="images/piece-cat-bowl.jpg" alt="ชามหน้าแมวสามสี มีหูและอุ้งเท้านูน" width="600" height="800" loading="lazy"><span>ชามแมวสามสี</span></li>
+        <li class="piece"><img src="images/piece-flower-mug.jpg" alt="แก้วดินหูจับสีม่วง ติดดอกไม้นูนสีชมพูและเหลือง" width="600" height="800" loading="lazy"><span>แก้วดอกไม้</span></li>
+        <li class="piece"><img src="images/piece-wavy-bowl.jpg" alt="ชามดินสีดำขอบหยักเป็นคลื่น มีปากเท" width="600" height="800" loading="lazy"><span>ชามขอบหยัก</span></li>
+      </ul>
+
+      <h3 class="strip-title">ตู้เย็นแม็กเน็ต 🧲</h3>
+      <p class="note strip-hint">ลองจับรูปลากไปวางตรงไหนก็ได้ เหมือนแม็กเน็ตบนตู้เย็นเลย ✋</p>
+
+      <div class="fridge" id="fridgeBoard">
+        <figure class="magnet" style="--x:4%;--y:6%;--r:-5deg;--mx:5%;--my:4%">
+          <img src="images/magnets-cat-fish-corgi.jpg" alt="แม็กเน็ตเซรามิกเพ้นท์ลายแมว ปลาปักเป้าสีเหลือง และคอร์กี้" loading="lazy" draggable="false">
+          <figcaption>แมว ปลาปักเป้า คอร์กี้</figcaption>
+        </figure>
+        <figure class="magnet" style="--x:28%;--y:14%;--r:4deg;--mx:52%;--my:8%">
+          <img src="images/magnets-dog-octopus.jpg" alt="แม็กเน็ตเซรามิกรูปเฟรนช์บูลด็อกสีส้มและปลาหมึกสีส้มแดง" loading="lazy" draggable="false">
+          <figcaption>เฟรนชี่ & ปลาหมึก</figcaption>
+        </figure>
+        <figure class="magnet" style="--x:52%;--y:4%;--r:-3deg;--mx:7%;--my:50%">
+          <img src="images/magnets-cats-house.jpg" alt="แม็กเน็ตเซรามิกรูปแมวสองตัวและบ้านหลังเล็กลายดอกไม้" loading="lazy" draggable="false">
+          <figcaption>แมวจุด & บ้านดอกไม้</figcaption>
+        </figure>
+        <figure class="magnet" style="--x:75%;--y:12%;--r:6deg;--mx:50%;--my:54%">
+          <img src="images/magnets-whale-cat.jpg" alt="วาฬสีน้ำเงินกับแมวส้มบนพื้นฟ้า งานเพ้นท์เซรามิก" loading="lazy" draggable="false">
+          <figcaption>วาฬ & แมวส้ม</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- VISIT -->
+    <section id="visit" class="section visit">
+      <div class="visit-card">
+        <p class="eyebrow">Come say hi</p>
+        <h2>แวะมาหากันนะ</h2>
+        <div class="hours">
+          <div>
+            <p class="big">พฤหัส – จันทร์</p>
+            <p>Thursday – Monday</p>
+            <p class="big">09:00 – 17:00</p>
+          </div>
+          <div class="closed">
+            <p class="big">หยุด อังคาร – พุธ</p>
+            <p>Closed Tuesday – Wednesday</p>
+          </div>
+        </div>
+        <p class="where"><a class="map-link" href="https://maps.app.goo.gl/86gqPS6Y4cHz9wvD8" target="_blank" rel="noopener">📍 นครปฐม · เปิดแผนที่ Google Maps →</a></p>
+        <div class="contact">
+          <a class="btn" href="https://line.me/R/ti/p/@joonstudio" target="_blank" rel="noopener">LINE @joonstudio</a>
+          <a class="btn btn-ghost" href="tel:0946199596">094-619-9596</a>
+          <a class="btn btn-ghost" href="tel:0991429461">099-142-9461</a>
+        </div>
+        <div class="socials">
+          <a class="social s-fb" href="https://www.facebook.com/share/1CRRXLqWcg/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v6h4v-6H17l.5-4h-4V8.8c0-.5.3-.8.5-.8z"/></svg><span>Facebook <small>· 16K ผู้ติดตาม</small></span></a>
+          <a class="social s-ig" href="https://www.instagram.com/joonstudio.ceramic/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.2" cy="6.8" r="1.3"/></svg><span>@joonstudio.ceramic</span></a>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    © 2026 joonstudio
+  <footer class="footer">
+    <p class="footer-links"><a href="https://www.facebook.com/share/1CRRXLqWcg/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/joonstudio.ceramic/" target="_blank" rel="noopener">Instagram</a> · <a href="https://line.me/R/ti/p/@joonstudio" target="_blank" rel="noopener">LINE</a> · <a href="https://maps.app.goo.gl/86gqPS6Y4cHz9wvD8" target="_blank" rel="noopener">แผนที่</a></p>
+    <p>© <span id="year"></span> Joon Studio · We are ceramics &amp; craft studio · We serve happiness for you 🤎</p>
   </footer>
 
+  <script src="script.js?v=20261123b"></script>
+  <script src="game.js?v=20261123b"></script>
 </body>
 </html>
