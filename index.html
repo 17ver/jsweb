@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Anuphan:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261203">
+  <link rel="stylesheet" href="styles.css?v=20261203c">
 </head>
 <body>
 
@@ -33,7 +33,8 @@
     <a href="#top" class="nav-logo" aria-label="Joon Studio หน้าแรก">
       <span class="nav-blob">JOON</span><span class="nav-sub">studio</span>
     </a>
-    <nav class="nav-links" aria-label="เมนูหลัก">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" hidden>เมนู</button>
+    <nav id="main-menu" class="nav-links" aria-label="เมนูหลัก">
       <a href="#classes">คลาสปั้น</a>
       <a href="#game">เกมแป้นหมุน</a>
       <a href="#walkin">เวิร์คชอป</a>
@@ -56,7 +57,7 @@
         <p class="tagline" lang="en">Craft · Community · Heartmade by Hand</p>
         <div class="hero-cta">
           <a class="btn" href="#classes">ดูคลาสปั้น</a>
-          <a class="btn btn-ghost" href="#walkin">มาเพ้นท์ได้เลย ไม่ต้องจอง</a>
+          <a class="btn btn-ghost" href="#walkin">ดูกิจกรรมไม่ต้องจอง</a>
         </div>
       </div>
       <div class="hero-art">
@@ -111,6 +112,11 @@
           <p>ลองขึ้นรูปบนแป้นหมุนแบบมืออาชีพ แล้วเราเผาให้จนเป็นเซรามิกพร้อมใช้งานจริง</p>
           <p class="price"><strong>1,090</strong> บาท / คน</p>
         </article>
+      </div>
+
+      <div class="class-booking">
+        <a class="btn" href="https://line.me/R/ti/p/@joonstudio" target="_blank" rel="noopener">จองคลาสปั้นผ่าน LINE</a>
+        <p class="note">แจ้งคลาสที่สนใจ วันที่ และรอบเรียนที่ต้องการ</p>
       </div>
 
       <h3 class="strip-title">คลาสปั้นมือ 1 คลาส <span class="nowrap">เป็นยังไงนะ?</span></h3>
@@ -178,45 +184,52 @@
     </section>
 
     <!-- WALK-IN -->
-    <section id="walkin" class="section section-dots">
+    <section id="walkin" class="section" aria-labelledby="walkin-title">
       <div class="section-head">
-        <h2>เดินเข้ามาเพ้นท์ได้เลย!</h2>
-        <p class="section-translation" lang="en">Walk-in Workshops</p>
-        <p class="note">ไม่ต้องจอง มีเครื่องดื่มและของทานเล่นระหว่างนั่งเพ้นท์ · No booking needed</p>
+        <h2 id="walkin-title">แวะมาเพ้นท์ได้เลย</h2>
+        <p class="note">เลือกกิจกรรมที่ชอบได้ที่สตูดิโอ ไม่ต้องจองล่วงหน้า มีเครื่องดื่มและของว่างระหว่างทำงาน</p>
       </div>
 
-      <ul class="tiles">
-        <li class="tile t-yellow">
-          <span class="tile-emoji" aria-hidden="true">🫖</span>
-          <h3>เพ้นท์เซรามิก</h3>
-          <p class="en">Ceramic Painting</p>
-          <p>แก้ว จาน แจกัน แม็กเน็ต เลือกชิ้นที่ชอบแล้วระบายเลย <em>รอรับงาน 2–3 สัปดาห์</em></p>
-        </li>
-        <li class="tile t-pink">
-          <span class="tile-emoji" aria-hidden="true">👜</span>
-          <h3>เพ้นท์กระเป๋า</h3>
-          <p class="en">Tote Bag Painting</p>
-          <p>ถุงผ้าลายเดียวในโลก วาดเสร็จสะพายกลับบ้านได้เลย</p>
-        </li>
-        <li class="tile t-blue">
-          <span class="tile-emoji" aria-hidden="true">🖼️</span>
-          <h3>เพ้นท์เฟรม & อะคริลิก</h3>
-          <p class="en">Canvas & Acrylic Painting</p>
-          <p>ระบายสีบนเฟรมผ้าใบ ไว้แขวนผนังห้องให้สดใส</p>
-        </li>
-        <li class="tile t-green">
-          <span class="tile-emoji" aria-hidden="true">📿</span>
-          <h3>ร้อยลูกปัดสุดคิ้วต์</h3>
-          <p class="en">Bead Craft</p>
-          <p>ทำสร้อยข้อมือ พวงกุญแจ ใส่เองให้เพื่อน หรือใส่คู่กับลูก</p>
-        </li>
-        <li class="tile t-orange tile-wide">
-          <span class="tile-emoji" aria-hidden="true">🐶</span>
-          <h3>แม็กเน็ตเซรามิก (ฮิตมาก!)</h3>
-          <p class="en">Ceramic Magnets</p>
-          <p>เพ้นท์น้องหมา น้องแมว ปลาปักเป้า วาฬ ตามใจชอบ เพ้นท์เสร็จเราติดแม็กเน็ตให้เลย เอาไปติดตู้เย็น ติดล็อคเกอร์ น่ารักมากกก</p>
-        </li>
-      </ul>
+      <div class="walkin-layout">
+        <article class="walkin-feature">
+          <img src="images/kids-painting.jpg" alt="เด็กกำลังเพ้นท์ชิ้นงานที่สตูดิโอ" width="700" height="933" loading="lazy">
+          <div class="walkin-feature-copy">
+            <h3>เพ้นท์เซรามิก</h3>
+            <p>เลือกแก้ว จาน หรือแจกัน แล้วลงสีตามชอบ</p>
+            <p class="walkin-turnaround">รอรับชิ้นงาน 2–3 สัปดาห์</p>
+          </div>
+        </article>
+
+        <div class="walkin-options">
+          <h3>กิจกรรมอื่น ๆ ที่เลือกได้</h3>
+          <ul class="walkin-list">
+            <li>
+              <h4>เพ้นท์กระเป๋าผ้า</h4>
+              <p>วาดลายบนถุงผ้าแล้วนำกลับบ้านได้เลย</p>
+            </li>
+            <li>
+              <h4>เพ้นท์ผ้าใบด้วยสีอะคริลิก</h4>
+              <p>ลงสีบนเฟรมผ้าใบ ทำเป็นภาพไว้แขวนที่บ้าน</p>
+            </li>
+            <li>
+              <h4>ร้อยลูกปัด</h4>
+              <p>เลือกลูกปัดมาทำสร้อยข้อมือหรือพวงกุญแจ</p>
+            </li>
+            <li>
+              <h4>เพ้นท์แม็กเน็ตเซรามิก</h4>
+              <p>เลือกชิ้นงานรูปสัตว์มาลงสี แล้วให้สตูดิโอติดแม่เหล็กสำหรับติดตู้เย็น</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="walkin-visit">
+        <p><strong>เวลาเปิดสตูดิโอ</strong> พฤหัสบดี–จันทร์ 09:00–17:00 น.</p>
+        <div class="walkin-actions">
+          <a class="btn btn-small" href="#visit">ดูเวลาเปิดและแผนที่</a>
+          <a class="btn btn-small btn-ghost" href="https://line.me/R/ti/p/@joonstudio" target="_blank" rel="noopener">สอบถามราคาผ่าน LINE</a>
+        </div>
+      </div>
     </section>
 
     <!-- GROUPS -->
@@ -394,7 +407,7 @@
     <p>© <span id="year"></span> Joon Studio · We are ceramics &amp; craft studio · We serve happiness for you 🤎</p>
   </footer>
 
-  <script src="script.js?v=20261123b"></script>
+  <script src="script.js?v=20261203c"></script>
   <script src="game.js?v=20261123b"></script>
 </body>
 </html>

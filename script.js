@@ -1,3 +1,34 @@
+// Mobile navigation progressively enhances the visible list of section links.
+(function mobileMenu() {
+  const toggle = document.querySelector(".menu-toggle");
+  const menu = document.getElementById("main-menu");
+  if (!toggle || !menu) return;
+  const narrow = window.matchMedia("(max-width: 1000px)");
+  const setOpen = (open) => toggle.setAttribute("aria-expanded", String(open));
+  const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
+
+  toggle.hidden = false;
+  toggle.addEventListener("click", () => setOpen(!isOpen()));
+  narrow.addEventListener("change", () => setOpen(false));
+
+  menu.addEventListener("click", (event) => {
+    const link = event.target.closest("a");
+    if (!link || !narrow.matches || !isOpen()) return;
+    const section = document.getElementById(link.hash.slice(1));
+    setOpen(false);
+    if (section) {
+      section.tabIndex = -1;
+      section.focus({ preventScroll: true });
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !narrow.matches || !isOpen()) return;
+    setOpen(false);
+    toggle.focus();
+  });
+})();
+
 // Open / closed badge (open Thu–Mon 09:00–17:00, Bangkok time)
 (function openBadge() {
   const el = document.getElementById("openBadge");
@@ -16,7 +47,7 @@
 document.getElementById("year").textContent = new Date().getFullYear();
 
 // Reveal on scroll
-const revealables = document.querySelectorAll(".section-head, .card, .tile, .group, .visit-card, .study-intro, .topics");
+const revealables = document.querySelectorAll(".section-head, .card, .group, .visit-card, .study-intro, .topics");
 revealables.forEach((el) => el.classList.add("reveal"));
 const io = new IntersectionObserver((entries) => {
   entries.forEach((e) => {
