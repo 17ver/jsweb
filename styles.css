@@ -67,6 +67,7 @@ a { color: inherit; text-underline-offset: .18em; }
 }
 .btn:hover { transform: translate(-2px, -3px) rotate(-1.5deg); box-shadow: 6px 7px 0 var(--ink); }
 .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+.btn-line { background: #06c755; }
 .btn-ghost { background: var(--paper); }
 .btn-small { padding: 8px 18px; font-size: 15px; }
 
