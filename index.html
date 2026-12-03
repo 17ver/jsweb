@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Anuphan:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261203d">
+  <link rel="stylesheet" href="styles.css?v=20261203f">
 </head>
 <body>
 
@@ -93,7 +93,7 @@
       </div>
 
       <div class="class-grid">
-        <article class="card card-clay tilt-l">
+        <article class="card card-clay">
           <div class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 64 64"><path d="M18 50c-6-10-4-22 6-26 2-1 2-6 0-8h16c-2 2-2 7 0 8 10 4 12 16 6 26z"/><path d="M24 36c3 2 13 2 16 0"/></svg>
           </div>
@@ -103,7 +103,7 @@
           <p class="price"><strong>890</strong> บาท / คน</p>
         </article>
 
-        <article class="card card-blue tilt-r">
+        <article class="card card-blue">
           <div class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 64 64"><ellipse cx="32" cy="48" rx="24" ry="7"/><path d="M20 46c-2-10 2-20 12-20s14 10 12 20"/><path d="M26 26c0-6 12-6 12 0"/></svg>
           </div>
@@ -303,17 +303,54 @@
         </div>
       </div>
 
-      <h3 class="strip-title">หนึ่งวันของการดูงาน</h3>
-      <p class="note strip-hint">เลื่อนดูทีละขั้นได้เลย →</p>
-      <ol class="strip" aria-label="ลำดับกิจกรรมการดูงาน">
-        <li class="photo"><img src="images/visit-tour.jpg" alt="พาเดินชมพื้นที่ภายในและภายนอกสตูดิโอ" width="800" height="600" loading="lazy"><span>เดินชมพื้นที่</span></li>
-        <li class="photo"><img src="images/visit-slides.jpg" alt="นั่งฟังบรรยายประกอบสไลด์ในห้องเวิร์คชอป" width="800" height="600" loading="lazy"><span>กางสไลด์ เล่าเรื่อง</span></li>
-        <li class="photo"><img src="images/visit-teacher.jpg" alt="ครูจูนอธิบายการแยกหน่วยธุรกิจ" width="800" height="600" loading="lazy"><span>แยกหน่วยธุรกิจยังไง</span></li>
-        <li class="photo"><img src="images/visit-backstage.jpg" alt="เปิดหลังบ้านสตูดิโอ ดูการจัดพื้นที่และเก็บอุปกรณ์" width="800" height="600" loading="lazy"><span>เปิดหลังบ้านสตูดิโอ</span></li>
-        <li class="photo"><img src="images/visit-kiln.jpg" alt="ดูเตาเผาเซรามิกและการบริหารการเผา" width="800" height="600" loading="lazy"><span>บริหารเตาเผา</span></li>
-        <li class="photo"><img src="images/visit-farm.jpg" alt="เดินชมฟาร์มจดจำ พื้นที่เชื่อมคน ศิลปะ และธรรมชาติ" width="800" height="600" loading="lazy"><span>เดินฟาร์มจดจำ</span></li>
-        <li class="photo"><img src="images/visit-beads.jpg" alt="ผู้ดูงานเลือกเม็ดดินและลูกปัดทำงานสร้างสรรค์" width="800" height="600" loading="lazy"><span>ปิดท้ายด้วยงานคราฟต์</span></li>
-      </ol>
+      <section id="visit-gallery" class="visit-gallery" aria-labelledby="visit-gallery-title">
+        <h3 id="visit-gallery-title">หนึ่งวัน<span>ของการดูงาน</span></h3>
+        <p class="visit-gallery-hint">เลือกภาพเพื่อดูขนาดเต็ม</p>
+        <ol class="visit-gallery-grid">
+          <li>
+            <figure>
+              <a href="images/visit-tour.jpg"><img src="images/visit-tour.jpg" alt="พาเดินชมพื้นที่ภายในและภายนอกสตูดิโอ" width="800" height="600" loading="lazy"></a>
+              <figcaption><span aria-hidden="true">01</span> เดินชมพื้นที่</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <a href="images/visit-slides.jpg"><img src="images/visit-slides.jpg" alt="นั่งฟังบรรยายประกอบสไลด์ในห้องเวิร์คชอป" width="800" height="600" loading="lazy"></a>
+              <figcaption><span aria-hidden="true">02</span> กางสไลด์ เล่าเรื่อง</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <a href="images/visit-teacher.jpg"><img src="images/visit-teacher.jpg" alt="ครูจูนอธิบายการแยกหน่วยธุรกิจ" width="800" height="600" loading="lazy"></a>
+              <figcaption><span aria-hidden="true">03</span> แยกหน่วยธุรกิจยังไง</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <a href="images/visit-backstage.jpg"><img src="images/visit-backstage.jpg" alt="เปิดหลังบ้านสตูดิโอ ดูการจัดพื้นที่และเก็บอุปกรณ์" width="800" height="600" loading="lazy"></a>
+              <figcaption><span aria-hidden="true">04</span> เปิดหลังบ้านสตูดิโอ</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <a href="images/visit-kiln.jpg"><img src="images/visit-kiln.jpg" alt="ดูเตาเผาเซรามิกและการบริหารการเผา" width="800" height="600" loading="lazy"></a>
+              <figcaption><span aria-hidden="true">05</span> บริหารเตาเผา</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <a href="images/visit-farm.jpg"><img src="images/visit-farm.jpg" alt="เดินชมฟาร์มจดจำ พื้นที่เชื่อมคน ศิลปะ และธรรมชาติ" width="800" height="600" loading="lazy"></a>
+              <figcaption><span aria-hidden="true">06</span> เดินฟาร์มจดจำ</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <a href="images/visit-beads.jpg"><img src="images/visit-beads.jpg" alt="ผู้ดูงานเลือกเม็ดดินและลูกปัดทำงานสร้างสรรค์" width="800" height="600" loading="lazy"></a>
+              <figcaption><span aria-hidden="true">07</span> ปิดท้ายด้วยงานคราฟต์</figcaption>
+            </figure>
+          </li>
+        </ol>
+      </section>
 
       <div class="topics">
         <h3>หัวข้อที่เล่าให้ฟัง</h3>

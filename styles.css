@@ -163,22 +163,21 @@ h2 { font-size: clamp(32px, 4.5vw, 50px); font-weight: 700; }
 .class-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px; max-width: 900px; margin: 0 auto; }
 .class-booking { margin: 32px auto 0; text-align: center; }
 .card {
-  position: relative; padding: 34px 30px 28px; border-radius: var(--radius);
-  transition: transform .25s;
+  padding: 34px 30px 28px;
+  background: var(--bg, var(--paper));
+  border: 3px solid var(--ink); border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 /* hand-drawn outline layer */
-.card::before, .group::before, .visit-card::before {
+.group::before, .visit-card::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   border: 3px solid var(--ink); border-radius: inherit;
   background: var(--bg, var(--paper)); box-shadow: var(--shadow);
   filter: url(#wobble);
 }
-.card, .group, .visit-card { isolation: isolate; }
+.group, .visit-card { isolation: isolate; }
 .card-clay { --bg: var(--orange-soft); }
 .card-blue { --bg: var(--sky); }
-.tilt-l { transform: rotate(-1.5deg); }
-.tilt-r { transform: rotate(1.5deg); }
-.card:hover { transform: rotate(0) translateY(-6px) scale(1.02); }
 .card h3 { font-size: 28px; }
 .card-icon {
   width: 70px; height: 70px; border-radius: 50%; background: var(--paper);
@@ -313,6 +312,58 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 .study-text p { margin: 0 0 14px; }
 .study-units { font-family: var(--font-display); font-weight: 700; font-size: 20px; }
 .strip-title { text-align: center; font-size: 30px; margin: 64px auto 4px; }
+/* ---------- study visit gallery ---------- */
+.visit-gallery {
+  margin: clamp(40px, 7vw, 84px) auto 0;
+  padding: clamp(18px, 4vw, 48px);
+  background: var(--ink);
+  color: var(--cream);
+  max-width: 1180px;
+}
+.visit-gallery h3 {
+  font-size: clamp(32px, 6vw, 70px);
+  line-height: 1.15;
+}
+.visit-gallery h3 span { display: block; color: var(--yellow); }
+.visit-gallery-hint { color: var(--cream); margin: 16px 0 24px; }
+.visit-gallery-grid {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 24px); margin: 0; padding: 0; list-style: none;
+}
+.visit-gallery-grid li { grid-column: span 4; }
+.visit-gallery-grid li:nth-child(1), .visit-gallery-grid li:nth-child(7) { grid-column: span 7; }
+.visit-gallery-grid li:nth-child(2), .visit-gallery-grid li:nth-child(6) { grid-column: span 5; }
+.visit-gallery-grid figure { margin: 0; }
+.visit-gallery-grid a {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--ink-soft);
+}
+.visit-gallery-grid li:nth-child(-n + 2) a,
+.visit-gallery-grid li:nth-child(n + 6) a { aspect-ratio: auto; height: clamp(175px, 30vw, 350px); }
+.visit-gallery-grid a:focus-visible { outline-color: var(--yellow); }
+.visit-gallery-grid img { width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
+@media (hover: hover) {
+  .visit-gallery-grid a:hover img { transform: scale(1.035); }
+}
+.visit-gallery-grid figcaption {
+  display: flex; gap: 10px; align-items: baseline;
+  padding-block: 8px; border-bottom: 1px solid var(--ink-soft);
+  font-weight: 600;
+}
+.visit-gallery-grid figcaption span {
+  color: var(--yellow);
+  font-variant-numeric: tabular-nums;
+  font-size: .85em;
+}
+@media (max-width: 640px) {
+  .visit-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .visit-gallery-grid li:nth-child(n) { grid-column: auto; }
+  .visit-gallery-grid li:first-child { grid-column: 1 / -1; }
+  .visit-gallery-grid li:nth-child(n) a { aspect-ratio: 4 / 3; height: auto; }
+}
+
 .strip-hint { text-align: center; margin: 0 auto 18px; }
 .strip {
   list-style: none; padding: 14px 6px 26px; margin: 0 auto;
@@ -528,5 +579,5 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 
 /* touch screens: skip the costly wobble filter so scrolling stays smooth */
 @media (hover: none) {
-  .card::before, .group::before, .visit-card::before { filter: none; }
+  .group::before, .visit-card::before { filter: none; }
 }
