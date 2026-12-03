@@ -7,7 +7,6 @@
   const statusEl = $("wheelStatus");
   const spinBtn = $("wheelSpin");
   const fireBtn = $("wheelFire");
-  const saveBtn = $("wheelSave");
 
   const N = 48;            // horizontal slices of the pot, bottom -> top
   const MIN_R = 12, MAX_R = 165, MIN_H = 40, MAX_H = 250;
@@ -37,7 +36,7 @@
       return 72 * (1 - 0.45 * t * t) + 6 * Math.sin(t * 9); // lumpy mound
     });
     state = "wet"; fireT = 0; color = CLAY.slice();
-    spinning = true; fireBtn.disabled = false; saveBtn.hidden = true;
+    spinning = true; fireBtn.disabled = false;
     say("กดค้างที่ขอบดินแล้วลากเข้า-ออกเพื่อปั้น 👐");
     syncSpin();
   }
@@ -318,7 +317,6 @@
   function finishFiring() {
     state = "fired";
     say(`เผาเสร็จแล้ว! ได้${fullName()} สี${GLAZES[glaze].name} ชิ้นเดียวในโลก 🎉`);
-    saveBtn.hidden = false;
   }
 
   // ----- input -----
@@ -358,19 +356,6 @@
     state = "firing"; fireT = 0; pointer = null; fireBtn.disabled = true;
     start();
     say("เข้าเตาเผาแล้ว รอแป๊บนึงนะ… 🔥");
-  });
-  saveBtn.addEventListener("click", () => {
-    const out = document.createElement("canvas");
-    out.width = canvas.width; out.height = canvas.height;
-    const o = out.getContext("2d");
-    o.fillStyle = "#fbf4e6"; o.fillRect(0, 0, out.width, out.height);
-    o.drawImage(canvas, 0, 0);
-    o.fillStyle = "#241d18"; o.font = `700 ${Math.round(18 * s * dpr)}px Mali, sans-serif`; o.textAlign = "center";
-    o.fillText(`${fullName()} · Joon Studio`, out.width / 2, 34 * s * dpr);
-    const a = document.createElement("a");
-    a.download = "joonstudio-my-pottery.png";
-    a.href = out.toDataURL("image/png");
-    a.click();
   });
 
   // only animate while the game is on screen
