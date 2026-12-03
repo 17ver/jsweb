@@ -234,23 +234,24 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 /* ---------- walk-in workshops ---------- */
 .walkin-layout {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(20px, 4vw, 50px); align-items: start;
+  gap: clamp(20px, 4vw, 50px);
+}
+.walkin-feature, .walkin-options {
+  border: 3px solid var(--ink); border-radius: 22px;
 }
 .walkin-feature {
-  overflow: hidden; margin: 0; background: var(--yellow-soft);
-  border: 3px solid var(--ink); border-radius: 22px;
+  display: flex; flex-direction: column; background: var(--yellow-soft);
 }
 .walkin-feature img {
   width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
-  object-position: center 55%; border-bottom: 3px solid var(--ink);
+  object-position: center 55%; border-radius: 19px 19px 0 0;
 }
 .walkin-feature-copy, .walkin-options { padding: clamp(16px, 3vw, 28px); }
 .walkin-feature-copy h3, .walkin-options h3 { font-size: clamp(21px, 3vw, 29px); }
+.walkin-feature-copy { border-top: 3px solid var(--ink); }
 .walkin-feature-copy p { margin: 8px 0 0; }
 .walkin-turnaround { color: var(--clay); font-weight: 700; }
-.walkin-options {
-  background: var(--paper); border: 3px solid var(--ink); border-radius: 22px;
-}
+.walkin-options { background: var(--paper); }
 .walkin-list { list-style: none; margin: 14px 0 0; padding: 0; }
 .walkin-list li { padding-block: 13px; border-top: 1px solid var(--orange-soft); }
 .walkin-list li:last-child { padding-bottom: 0; }
