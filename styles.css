@@ -122,6 +122,8 @@ h1 { font-size: clamp(36px, 6.4vw, 76px); font-weight: 700; }
 }
 .social small { font-family: var(--font-body); font-weight: 500; color: var(--ink-soft); }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; }
+.hero-cta .btn { text-align: center; line-height: 1.4; }
+.hero-cta-note { font-family: var(--font-body); font-size: .85em; font-weight: 600; }
 
 .hero-art { position: relative; }
 .hero-logo {
