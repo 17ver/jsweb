@@ -161,6 +161,29 @@ h2 { font-size: clamp(32px, 4.5vw, 50px); font-weight: 700; }
 .note { color: var(--ink-soft); margin: 10px auto 0; max-width: 40em; }
 .en { font-family: var(--font-display); font-weight: 600; color: var(--ink-soft); margin: 2px 0 10px; font-size: 15px; }
 
+.reservation-note {
+  width: fit-content;
+  max-width: 100%;
+  margin: 16px auto 0;
+  padding: 12px clamp(14px, 3vw, 28px);
+  background: var(--yellow-soft);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+}
+.reservation-note strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(18px, 3vw, 24px);
+  line-height: 1.35;
+}
+.reservation-note span {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
 /* ---------- class cards ---------- */
 .class-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px; max-width: 900px; margin: 0 auto; }
 .class-booking { margin: 32px auto 0; text-align: center; }
